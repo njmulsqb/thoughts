@@ -1,0 +1,14 @@
+<article class="thought{% if include.pinned %} thought-pinned{% endif %}">
+  {% if include.pinned %}<p class="pinned-label">Pinned</p>{% endif %}
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
+  {% if include.post.title and include.post.title != "" %}
+    <h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
+  {% endif %}
+  <div class="thought-body">
+    {{ include.post.content }}
+  </div>
+  {% if include.post.tags and include.post.tags.size > 0 %}
+    <p class="tags">{% for tag in include.post.tags %}<span>#{{ tag }}</span>{% endfor %}</p>
+  {% endif %}
+  <a class="permalink" href="{{ include.post.url | relative_url }}" aria-label="Permanent link to this thought">Permalink</a>
+</article>
